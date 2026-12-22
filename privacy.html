@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Kiel Studio</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <style>
+    :root { --bg:#0b0f0d; --card:#121a16; --border:#203128; --text:#eef4f0; --muted:#9bb0a3; --accent:#1db954; --tiktok:#fe2c55; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    header, main, footer { max-width: 860px; margin: 0 auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; text-decoration: none; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); }
+    nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn-login { background: var(--tiktok); color: #fff; padding: 6px 12px; border-radius: 7px; font-weight: 600; font-size: 0.88rem; }
+    .btn-login:hover { text-decoration: none; opacity: 0.92; }
+    h1 { font-size: 2rem; margin: 18px 0 8px; }
+    h2 { font-size: 1.2rem; margin: 28px 0 10px; color: #f5c542; }
+    p, li { color: var(--muted); margin-bottom: 12px; }
+    ul { padding-left: 22px; }
+    footer { border-top: 1px solid var(--border); margin-top: 40px; font-size: 0.9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">
+      <img src="./logo.png" alt="Kiel Studio logo" />
+      <span>Kiel Studio</span>
+    </a>
+    <nav>
+      <a href="./">Home</a>
+      <a href="./terms-of-service/">Terms of Service</a>
+      <a href="./privacy-policy/">Privacy Policy</a>
+      <a class="btn-login" href="./login/">Log in with TikTok</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> December 22, 2026</p>
+
+    <p>
+      This Privacy Policy explains how <strong>Kiel Studio</strong> collects, uses, and protects
+      information when you sign in, authorize, and publish videos through the Kiel Studio desktop
+      application and website using official TikTok APIs.
+    </p>
+
+    <h2>1. Information We Access</h2>
+    <p>When you connect a TikTok account via TikTok Login Kit, Kiel Studio requests only the minimum scopes necessary:</p>
+    <ul>
+      <li><strong>user.info.basic:</strong> Used solely to identify the connected account (Open ID, display name, and avatar) and display the active creator inside the Kiel Studio interface.</li>
+      <li><strong>video.upload / video.publish:</strong> Used solely to query creator posting capabilities (<code>creator_info</code>) and transmit videos and user-confirmed post metadata directly to TikTok when you choose to publish.</li>
+    </ul>
+
+    <h2>2. Local Storage &amp; Data Handling</h2>
+    <ul>
+      <li>OAuth access tokens, refresh tokens, and rendered video files are stored locally on the user's workstation.</li>
+      <li>Kiel Studio does <strong>not</strong> operate external tracking servers, does <strong>not</strong> sell or rent user data, and does <strong>not</strong> share TikTok data with third-party advertisers or data brokers.</li>
+    </ul>
+
+    <h2>3. Data Retention &amp; Deletion</h2>
+    <p>
+      Tokens remain on your local machine only while your account is connected. You can delete all
+      stored credentials immediately by removing the local credentials file or revoking Kiel Studio's
+      access in your TikTok account's Connected Apps settings. For any privacy or deletion inquiries,
+      contact <a href="mailto:kielcyber@gmail.com">kielcyber@gmail.com</a>.
+    </p>
+
+    <h2>4. Security</h2>
+    <p>
+      All communication with TikTok APIs uses HTTPS/TLS encryption and OAuth 2.0 with PKCE (S256).
+      Local credential files are excluded from version control.
+    </p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy periodically. The updated version will always be published
+      at this URL with a revised effective date.
+    </p>
+  </main>
+
+  <footer>
+    <a href="./">Home</a> &middot;
+    <a href="./login/">Log in</a> &middot;
+    <a href="./terms-of-service/">Terms of Service</a> &middot;
+    &copy; 2026 Kiel Studio
+  </footer>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Kiel Studio</title>
+  <meta name="description" content="Sign in to Kiel Studio with your TikTok creator account via official TikTok Login Kit (OAuth 2.0 + PKCE)." />
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <style>
+    :root {
+      --bg: #0b0f0d;
+      --card: #121a16;
+      --card-alt: #16221c;
+      --border: #203128;
+      --text: #eef4f0;
+      --muted: #9bb0a3;
+      --accent: #1db954;
+      --tiktok: #fe2c55;
+      --tiktok-hover: #e6234a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #14261c 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.94rem;
+    }
+    nav a:hover { color: var(--text); }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .auth-box {
+      max-width: 460px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    .auth-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+    .btn-tiktok {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--tiktok);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(254, 44, 85, 0.28);
+      transition: background 0.15s ease;
+    }
+    .btn-tiktok:hover { background: var(--tiktok-hover); }
+    .btn-tiktok:disabled { opacity: 0.65; cursor: wait; }
+    .perms {
+      text-align: left;
+      margin-top: 22px;
+      padding: 16px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .perms strong { color: var(--text); display: block; margin-bottom: 8px; }
+    .perms ul { padding-left: 18px; }
+    .perms li { margin-bottom: 6px; }
+    .perms code { color: var(--accent); }
+    .desktop-note {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .legal {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .legal a { color: var(--accent); text-decoration: none; }
+    .legal a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--text); text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">
+      <img src="../logo.png" alt="Kiel Studio logo" />
+      <span>Kiel Studio</span>
+    </a>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../terms-of-service/">Terms of Service</a>
+      <a href="../privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-box">
+      <img class="auth-logo" src="../logo.png" alt="Kiel Studio" />
+      <h1>Sign in to Kiel Studio</h1>
+      <p class="sub">
+        Authorize your TikTok creator account via official TikTok Login Kit to preview and publish original vertical videos.
+      </p>
+
+      <button type="button" class="btn-tiktok" data-tiktok-login>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+        Continue with TikTok
+      </button>
+
+      <div class="perms">
+        <strong>Requested TikTok OAuth Permissions</strong>
+        <ul>
+          <li><code>user.info.basic</code> &mdash; Load creator nickname and avatar in Kiel Studio.</li>
+          <li><code>video.upload</code> &mdash; Upload original rendered MP4 videos to TikTok.</li>
+          <li><code>video.publish</code> &mdash; Publish videos after explicit creator confirmation.</li>
+        </ul>
+      </div>
+
+      <p class="desktop-note">
+        Desktop OAuth 2.0 (PKCE S256) callback: <code>http://127.0.0.1:8765/callback</code>.
+        Start Kiel Studio Desktop locally to receive the authorization code and publish directly.
+      </p>
+
+      <p class="legal">
+        By signing in, you agree to Kiel Studio's
+        <a href="../terms-of-service/">Terms of Service</a> and
+        <a href="../privacy-policy/">Privacy Policy</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../">Home</a>
+    <a href="../terms-of-service/">Terms of Service</a>
+    <a href="../privacy-policy/">Privacy Policy</a>
+    &middot; &copy; 2026 Kiel Studio
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="../auth.js"></script>
+</body>
+</html>
